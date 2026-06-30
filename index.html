@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Landing Page -->
+        <section id="landing-screen" class="screen">
+            <h1>Hangman Game</h1>
+            <button onclick="showScreen('menu-screen')" class="btn-main">Open Hangman</button>
+        </section>
+
+        <!-- Main Menu -->
+        <section id="menu-screen" class="screen hidden">
+            <h2>Main Menu</h2>
+            <div class="menu-options">
+                <button onclick="showScreen('setup-screen')">New Game</button>
+                <button onclick="showHistory()">History</button>
+                <button onclick="showHighScore()">High Score</button>
+                <button onclick="resetData()">Reset</button>
+                <button onclick="exitGame()">Exit</button>
+            </div>
+        </section>
+
+        <!-- Setup Screen -->
+        <section id="setup-screen" class="screen hidden">
+            <h2>Game Settings</h2>
+            <div class="form-group">
+                <label>Language:</label>
+                <select id="language-select">
+                    <option value="Java">Java</option>
+                    <option value="Python">Python</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Difficulty:</label>
+                <select id="difficulty-select">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+            <button onclick="initGame()" class="btn-main">Start Game</button>
+            <button onclick="showScreen('menu-screen')" class="btn-secondary">Back</button>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen hidden">
+            <div id="hangman-drawing"></div>
+            <div id="word-display">_ _ _ _</div>
+            <p id="word-info"></p>
+            <p id="guessed-letters">Guessed: </p>
+            <p id="lives-display">Lives: 6</p>
+            <p id="encouragement-msg"></p>
+            <div class="input-area">
+                <input type="text" id="letter-input" maxlength="1" placeholder="?">
+                <button onclick="handleGuess()" id="guess-btn">Guess</button>
+            </div>
+            <button onclick="showScreen('menu-screen')" class="btn-secondary">Quit to Menu</button>
+        </section>
+
+        <!-- History Screen -->
+        <section id="history-screen" class="screen hidden">
+            <h2>Match History</h2>
+            <div id="history-list"></div>
+            <button onclick="showScreen('menu-screen')" class="btn-secondary">Back to Menu</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
